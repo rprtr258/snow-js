@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  ci:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,13 +27,44 @@ jobs:
       - name: Typecheck
         run: bun typecheck
 
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install deps
+        run: bun install
+
       - name: Build
         run: cd packages/website && bun run build
 
       - name: Test
         run: bun test
 
+  glsl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install deps
+        run: bun install
+
+      - name: Cache playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('bun.lock') }}
+
+      - name: Install playwright browsers
+        run: bunx playwright install --with-deps chromium
+
       - name: GLSL via headless WebGL
-        run: |
-          bunx playwright install --with-deps chromium
-          bun run test:glsl
+        run: bun run test:glsl
