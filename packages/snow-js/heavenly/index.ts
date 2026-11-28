@@ -1,7 +1,7 @@
 // "Heavenly" wallpaper from xxidbr9/mac-os-shader-wallpaper (Metal port of a
 // Shadertoy nebula-wisp raymarch), converted to WebGL 1 GLSL.
 import {defineEffect, num} from "../effect.ts";
-import {createGlslEffect, GlslEffectParams} from "../glsl-effect.ts";
+import {createGlslEffect, GlslEffectParams, speedOption} from "../glsl-effect.ts";
 
 const fragment = `
 precision highp float;
@@ -60,22 +60,18 @@ void main(void) {
 `;
 
 export const options = {
-  speed: num(1, {label: "speed", min: 0, max: 5, step: 0.1}),
+  speed: speedOption(),
   steps: num(64, {label: "raymarch steps", min: 8, max: 64, step: 1, integer: true}),
   brightness: num(1, {label: "brightness", min: 0.2, max: 5, step: 0.01}),
 };
 
-// Render bundle: the glsl tests parse `fragment` and cross-check shader
-// uniforms against `toUniforms` output.
 export const glsl: GlslEffectParams<typeof options> = {
   fragment,
   toUniforms: v => ({
     steps: v.steps,
     brightness: v.brightness,
   }),
-  // glsl-effect advances iTime by speedOf/1000 per frame; 1000/60 makes one
-  // speed unit equal one shader-second at 60 fps.
-  speedOf: v => v.speed * 1000 / 60,
+  speedOf: v => v.speed,
 };
 
 export default defineEffect({

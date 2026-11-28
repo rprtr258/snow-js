@@ -40,7 +40,10 @@ export const options = {
 export const glsl: GlslEffectParams<typeof options> = {
   fragment,
   toUniforms: () => ({}),
-  speedOf: v => v.speed,
+  // Legacy scale: one speed unit is 1/1000 shader-seconds per frame; the 60
+  // fps normalization lives in glsl-effect, so convert to shader-seconds per
+  // second. Kept so hosts passing explicit speed values see today's visuals.
+  speedOf: v => v.speed * 60 / 1000,
 };
 
 export default defineEffect({
