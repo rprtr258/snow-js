@@ -1,7 +1,7 @@
 // "Marbles" wallpaper from xxidbr9/mac-os-shader-wallpaper (Metal port of a
 // Shadertoy layered sine-flow plasma), converted to WebGL 1 GLSL.
 import {defineEffect, num} from "../effect.ts";
-import {createGlslEffect, GlslEffectParams} from "../glsl-effect.ts";
+import {createGlslEffect, GlslEffectParams, speedOption} from "../glsl-effect.ts";
 
 const fragment = `
 precision highp float;
@@ -43,22 +43,18 @@ void main(void) {
 `;
 
 export const options = {
-  speed: num(1, {label: "speed", min: 0, max: 5, step: 0.1}),
+  speed: speedOption(),
   zoom: num(4, {label: "zoom", min: 1, max: 12, step: 0.1}),
   swirl: num(1.2, {label: "swirl", min: 0, max: 3, step: 0.01}),
 };
 
-// Render bundle: the glsl tests parse `fragment` and cross-check shader
-// uniforms against `toUniforms` output.
 export const glsl: GlslEffectParams<typeof options> = {
   fragment,
   toUniforms: v => ({
     zoom: v.zoom,
     swirl: v.swirl,
   }),
-  // glsl-effect advances iTime by speedOf/1000 per frame; 1000/60 makes one
-  // speed unit equal one shader-second at 60 fps.
-  speedOf: v => v.speed * 1000 / 60,
+  speedOf: v => v.speed,
 };
 
 export default defineEffect({

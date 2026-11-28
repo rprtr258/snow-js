@@ -1,7 +1,7 @@
 // "Tiles" wallpaper from xxidbr9/mac-os-shader-wallpaper (Metal port of a
 // Shadertoy tan-field plasma), converted to WebGL 1 GLSL.
 import {defineEffect, num} from "../effect.ts";
-import {createGlslEffect, GlslEffectParams} from "../glsl-effect.ts";
+import {createGlslEffect, GlslEffectParams, speedOption} from "../glsl-effect.ts";
 
 const fragment = `
 precision highp float;
@@ -26,20 +26,16 @@ void main(void) {
 `;
 
 export const options = {
-  speed: num(1, {label: "speed", min: 0, max: 5, step: 0.1}),
+  speed: speedOption(),
   zoom: num(5, {label: "zoom", min: 1, max: 20, step: 0.1}),
 };
 
-// Render bundle: the glsl tests parse `fragment` and cross-check shader
-// uniforms against `toUniforms` output.
 export const glsl: GlslEffectParams<typeof options> = {
   fragment,
   toUniforms: v => ({
     zoom: v.zoom,
   }),
-  // glsl-effect advances iTime by speedOf/1000 per frame; 1000/60 makes one
-  // speed unit equal one shader-second at 60 fps.
-  speedOf: v => v.speed * 1000 / 60,
+  speedOf: v => v.speed,
 };
 
 export default defineEffect({

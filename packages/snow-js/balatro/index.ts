@@ -2,7 +2,7 @@
 // localthunk's Balatro background shader (https://www.shadertoy.com/view/XXtBRr,
 // shadertoy port by xxidbr9).
 import {defineEffect, bool, color, num} from "../effect.ts";
-import {createGlslEffect, GlslEffectParams} from "../glsl-effect.ts";
+import {createGlslEffect, GlslEffectParams, speedOption} from "../glsl-effect.ts";
 import {channelsOf} from "../utils.ts";
 
 const fragment = `
@@ -65,7 +65,7 @@ void main(void) {
 `;
 
 export const options = {
-  speed: num(1, {label: "speed", min: 0, max: 5, step: 0.1}),
+  speed: speedOption(),
   spinRotation: num(-2, {label: "spin rotation", min: -10, max: 10, step: 0.1}),
   spinSpeed: num(7, {label: "spin speed", min: 0, max: 20, step: 0.1}),
   offsetX: num(0, {label: "offset x", min: -1, max: 1, step: 0.01}),
@@ -98,9 +98,7 @@ export const glsl: GlslEffectParams<typeof options> = {
     spinEase: v.spinEase,
     isRotate: v.rotate ? 1 : 0,
   }),
-  // glsl-effect advances iTime by speedOf/1000 per frame; 1000/60 makes one
-  // speed unit equal one shader-second at 60 fps.
-  speedOf: v => v.speed * 1000 / 60,
+  speedOf: v => v.speed,
 };
 
 export default defineEffect({

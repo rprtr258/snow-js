@@ -122,7 +122,10 @@ function toSnowfallUniforms(values: SnowValues): UniformMap {
   };
 }
 
-const speedOf = (v: SnowValues) => v.speed;
+// Legacy scale: one snow speed unit is 1/1000 shader-seconds per frame; the
+// 60 fps normalization lives in glsl-effect, so convert to shader-seconds per
+// second. Kept so hosts passing explicit speed values see today's visuals.
+const speedOf = (v: SnowValues) => v.speed * 60 / 1000;
 
 export const glsl: Record<SnowPreset, GlslEffectParams<typeof options>> = {
   snow: {fragment, toUniforms, speedOf},
