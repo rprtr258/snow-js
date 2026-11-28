@@ -54,6 +54,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "@rprtr258/eslint-rules": "github:rprtr258/eslint-rules",
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/bun": "latest",
     "eslint": "^10.15.0",

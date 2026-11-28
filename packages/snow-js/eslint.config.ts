@@ -2,6 +2,7 @@ import {defineConfig} from "eslint/config"; // eslint-disable-line
 import tseslint from "typescript-eslint";
 import stylistic from "@stylistic/eslint-plugin";
 import importPlugin from "eslint-plugin-import";
+import personal from "@rprtr258/eslint-rules";
 
 export default defineConfig([
   {
@@ -30,8 +31,14 @@ export default defineConfig([
     plugins: {
       "@stylistic": stylistic,
       import: importPlugin,
+      "@rprtr258": personal,
     },
     rules: {
+      "@rprtr258/comment-hygiene": "error",
+      "@rprtr258/no-boolean-literal-compare": "error",
+      "@rprtr258/no-import-cycles": "error",
+      "@rprtr258/no-restating-comments": "error",
+      "@rprtr258/no-unused-class-members": "error",
       "@stylistic/list-style": ["error", {
         empty: "ignore",
         singleLine: {"spacing": "never"},

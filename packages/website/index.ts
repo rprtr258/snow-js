@@ -22,8 +22,7 @@ function withAlpha(hex: string, alpha: number): string {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-// Gradient layer over image layer: the gradient used to be drawn by the snow
-// shader on top of the page, so it keeps sitting above the image.
+// Gradient layer over image layer.
 function applyBackgroundImage(): void {
   const layers: string[] = [];
   if (backgroundConfig.gradientIntensity > 0)

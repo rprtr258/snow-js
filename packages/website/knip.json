@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // tweakpane@4 bundles @tweakpane/core at build time (dev dep "../core") but
+  // ships .d.ts that still import it, so the direct dependency is needed for
+  // type resolution while no runtime import exists.
+  "ignoreDependencies": ["@tweakpane/core"]
+}
