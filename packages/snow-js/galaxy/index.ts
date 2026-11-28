@@ -1,6 +1,7 @@
 // Galaxy: chaotic particle streams accumulating on a fading 2d canvas,
 // ported from the PocketGalaxyJs demo (newtabs/galaxy).
 import {color, defineEffect, num, type EffectInstance, type InferOptions, type OptionValues} from "../effect.ts";
+import {hexChannels} from "../utils.ts";
 import {loadKernel, LUT_BASE, setGains, type Kernel} from "./src/kernel.ts";
 
 const options = {
@@ -17,12 +18,6 @@ type GalaxyValues = InferOptions<typeof options>;
 
 function frac(value: number): number {
   return value - Math.floor(value);
-}
-
-// "#rrggbb" (what Tweakpane's picker emits) → per-channel values.
-function channels(value: string): [number, number, number] {
-  const packed = parseInt(value.slice(1), 16);
-  return [(packed >> 16) & 255, (packed >> 8) & 255, packed & 255];
 }
 
 function create(canvas: HTMLCanvasElement, values: GalaxyValues): EffectInstance {
@@ -55,7 +50,7 @@ function create(canvas: HTMLCanvasElement, values: GalaxyValues): EffectInstance
     kernel = loaded;
     if (loaded === null)
       return;
-    setGains(loaded, channels(current.color));
+    setGains(loaded, hexChannels(current.color));
     // Hand off whatever the JS path already rendered so the switch to wasm
     // does not clear the accumulated canvas.
     if (bufferWidth > 0 && bufferHeight > 0) {
@@ -83,7 +78,7 @@ function create(canvas: HTMLCanvasElement, values: GalaxyValues): EffectInstance
       imageData = new ImageData(data, width, height);
     }
 
-    const gains = channels(current.color);
+    const gains = hexChannels(current.color);
 
     // Fade RGB and alpha together; empty areas stay transparent so the
     // host's background settings show through.
@@ -174,7 +169,7 @@ function create(canvas: HTMLCanvasElement, values: GalaxyValues): EffectInstance
       const {color} = options;
       current = {...current, ...options};
       if (kernel !== null && typeof color === "string")
-        setGains(kernel, channels(color));
+        setGains(kernel, hexChannels(color));
     },
   };
 }

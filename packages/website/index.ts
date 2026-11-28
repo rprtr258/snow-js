@@ -1,7 +1,7 @@
 import {Pane} from "tweakpane";
 import type {FolderApi} from "tweakpane";
 import * as EssentialsPlugin from "@tweakpane/plugin-essentials";
-import {createEffect, EFFECTS, getEffect, type EffectInstance} from "@rprtr258/snow-js";
+import {createEffect, EFFECTS, getEffect, hexChannels, type EffectInstance} from "@rprtr258/snow-js";
 import {buildEffectForm} from "./form.ts";
 
 const mainContainer = document.querySelector<HTMLDivElement>(".container")!;
@@ -18,8 +18,8 @@ const backgroundConfig = {
 };
 
 function withAlpha(hex: string, alpha: number): string {
-  const value = parseInt(hex.slice(1), 16);
-  return `rgba(${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}, ${alpha})`;
+  const [r, g, b] = hexChannels(hex);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
 // Gradient layer over image layer: the gradient used to be drawn by the snow

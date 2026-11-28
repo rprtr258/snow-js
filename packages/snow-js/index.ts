@@ -6,6 +6,7 @@ import {createEffect, EFFECTS, getEffect, type EffectKey} from "./registry.ts";
 
 export {action, bool, color, defineEffect, initialValues, num, select};
 export {createEffect, EFFECTS, getEffect};
+export {channelsOf, hexChannels} from "./utils.ts";
 export type {EffectKey};
 export type {
   ActionSpec,
