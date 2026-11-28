@@ -6,15 +6,8 @@ void main() {
 }
 `;
 
-type WindowListenerCallback = {
-  event: string,
-  listener: (event: MouseEvent) => void,
-  options?: boolean | AddEventListenerOptions,
-};
-
 type GlOption = {
   renderHook: () => void,
-  windowListener?: WindowListenerCallback[],
 };
 
 function createShader(ctx: WebGLRenderingContext, type: GLenum, source: string): WebGLShader {
@@ -132,26 +125,23 @@ export function createGL(
     ctx.drawArrays(ctx.TRIANGLES, 0, 6);
   };
 
-  const listeners: WindowListenerCallback[] = [
-    {
-      event: "mousemove",
-      listener: event => {
-        const {x, y} = event;
-        ctx.uniform2f(programInfo.uniforms.mouse, x, y);
-      },
-    },
-    {event: "resize", listener: () => resize()},
-  ];
+  // Stable handler identities: removeEventListener only works when the
+  // listener is the same function that was added.
+  const onMouseMove = (event: MouseEvent): void => {
+    ctx.uniform2f(programInfo.uniforms.mouse, event.x, event.y);
+  };
+  const onResize = (): void => {
+    resize();
+  };
   const addListeners = (): void => {
-    for (const {event, listener, options} of listeners)
-      window.addEventListener(event, e => listener(e as MouseEvent), options); // eslint-disable-line
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("resize", onResize);
   };
   const removeListeners = (): void => {
-    for (const {event, listener, options} of listeners)
-      window.removeEventListener(event, e => listener(e as MouseEvent), options);// eslint-disable-line
+    window.removeEventListener("mousemove", onMouseMove);
+    window.removeEventListener("resize", onResize);
   };
 
-  addListeners();
   resize();
 
   return {
@@ -161,13 +151,17 @@ export function createGL(
       return innerRunning;
     },
     set running(value: boolean) {
-      if (!innerRunning && value)
+      if (!innerRunning && value) {
+        addListeners();
+        // Sync canvas/viewport with window resizes that happened while stopped.
+        resize();
         requestAnimationFrame(render);
-      else if (innerRunning && !value)
+      } else if (innerRunning && !value)
         removeListeners();
       innerRunning = value;
     },
     dispose(): void {
+      removeListeners();
       ctx.deleteProgram(program);
     },
   };
