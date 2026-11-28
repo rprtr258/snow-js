@@ -44,6 +44,7 @@ export default defineConfig([
         singleline: {delimiter: "comma", requireLast: false},
       }],
       "import/extensions": ["error", "always"],
+      "import/no-cycle": "error",
       "@typescript-eslint/no-unused-vars": ["error", {
         argsIgnorePattern: "^_",
       }],
