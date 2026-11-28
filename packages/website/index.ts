@@ -116,27 +116,11 @@ snowJs.addBinding(activeEffect, "effect", {
 activate(activeEffect.effect);
 
 /** fullscreen */
-declare global {
-  // eslint-disable-next-line no-restricted-syntax -- declaration merging; a type alias cannot augment Element
-  interface Element {
-    webkitRequestFullscreen?(): void,
-    mozRequestFullScreen?(): void,
-    msRequestFullscreen?(): void,
-  }
-}
-
 document.addEventListener("keydown", (event) => {
   if (event.code === "F11") {
     event.preventDefault();
 
-    if (effectContainer.requestFullscreen !== undefined) {
+    if (effectContainer.requestFullscreen !== undefined)
       void effectContainer.requestFullscreen();
-    } else if (effectContainer.webkitRequestFullscreen) {
-      effectContainer.webkitRequestFullscreen();
-    } else if (effectContainer.mozRequestFullScreen) {
-      effectContainer.mozRequestFullScreen();
-    } else if (effectContainer.msRequestFullscreen) {
-      effectContainer.msRequestFullscreen();
-    }
   }
 });
