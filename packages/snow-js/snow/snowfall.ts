@@ -50,5 +50,4 @@ export const options = {
   depth: num(0.5, {label: "depth", min: 0.1, max: 0.5}),
   width: num(0.3, {label: "width", min: 0.3, max: 0.8}),
   drift: num(0.6, {label: "drift speed", min: 0.6, max: 1.5}),
-  speed: num(10, {label: "speed", min: 0, max: 20}),
 };
